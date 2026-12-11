@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HEG Advanced Materials — The Data Room</title>
+<meta name="claude:search" content="A single-company research dossier on HEG Advanced Materials Limited (NSE HEGAM, BSE 509631), the company left after HEG's graphite electrode demerger. It collects exchange filings on results, the demerger, anode and battery projects, hydro power, ownership, peers and dated events, each with a source link. Brutalist black-rule grid with electric-blue section bars, like a printed data room binder.">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: forensic, neutral, filings first
+   IDEA: a printed data-room binder with ruled tabs
+   PICTURE: the 52-week bar and the quarter bars
+   COLOUR/TYPE: user's fixed Data Room tokens
+   LAYOUT: Swiss grid, 1px black rules, numbered blue bars */
+:root{
+  --bg:#ECECEC; --paper:#FFFFFF; --ink:#000000; --muted:#666666; --rule:#000000;
+  --blue:#1F1FFF; --red:#E0241B; --grey-tag:#8A8A8A; --on-blue:#FFFFFF;
+  --f-display:"Archivo Black",system-ui,sans-serif;
+  --f-body:"Inter",system-ui,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,monospace;
+  --b:1px solid var(--rule);
+}
+[data-theme="dark"]{ --bg:#000000; --paper:#0A0A0A; --ink:#FFFFFF; --muted:#A0A0A0;
+  --rule:#FFFFFF; --blue:#4D4DFF; --red:#FF4A3D; }
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.55 var(--f-body);margin:0;overflow-x:clip}
+.page{max-width:1100px;margin:0 auto;background:var(--paper);border-left:var(--b);border-right:var(--b)}
+h1{font:400 clamp(40px,8vw,72px)/1 var(--f-display);letter-spacing:-.02em;margin:0}
+h2{font:400 clamp(20px,3vw,28px)/1.1 var(--f-display);text-transform:uppercase;margin:0}
+h3{font:400 18px/1.2 var(--f-display);text-transform:uppercase;margin:24px 0 10px}
+.label{font:500 13px/1.3 var(--f-mono);text-transform:uppercase;letter-spacing:.08em}
+.meta{font:400 13px/1.5 var(--f-mono);padding:12px 20px;border-bottom:var(--b)}
+.tile{border:var(--b);padding:20px}
+.tile .fig{font:400 clamp(30px,4.5vw,44px)/1.1 var(--f-display);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.tile.hl{background:var(--blue);color:var(--on-blue)}
+.up{color:var(--blue)} .down{color:var(--red)}
+.section-bar{background:var(--blue);color:var(--on-blue);padding:18px 20px;display:flex;gap:16px;align-items:baseline}
+.section-bar .n{font:500 14px var(--f-mono)}
+.coming-up{border:var(--b);border-left:10px solid var(--red);padding:18px 20px}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:14.5px}
+th{font:500 12px var(--f-mono);text-transform:uppercase;letter-spacing:.06em;text-align:left;vertical-align:bottom}
+th,td{border:var(--b);padding:8px 10px;vertical-align:top} td.num,th.num{text-align:right;white-space:nowrap}
+.tag{font:500 11px var(--f-mono);text-transform:uppercase;border:1px solid;padding:1px 6px;white-space:nowrap;display:inline-block;line-height:1.5}
+.tag.filing{color:var(--ink)} .tag.company{color:var(--blue)}
+.tag.third{color:var(--grey-tag)} .tag.unverified{color:var(--red)}
+*{border-radius:0!important;box-shadow:none!important}
+/* layout */
+.top{display:flex;justify-content:space-between;align-items:center;border-bottom:var(--b);padding:12px 20px;gap:12px}
+.top a{color:var(--ink);text-decoration:none;font:500 13px var(--f-mono);text-transform:uppercase;letter-spacing:.08em}
+.logo{font:400 18px var(--f-display);display:flex;align-items:center;gap:10px}
+.logo i{width:16px;height:16px;background:var(--blue);display:inline-block}
+.btn{font:500 13px var(--f-mono);letter-spacing:.08em;background:var(--paper);color:var(--ink);border:var(--b);padding:8px 14px;cursor:pointer;min-height:40px}
+.btn:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.hero{padding:28px 20px 24px;border-bottom:var(--b)}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.pill{font:500 12px var(--f-mono);text-transform:uppercase;letter-spacing:.06em;border:var(--b);padding:4px 10px}
+.pill.b{background:var(--blue);color:var(--on-blue);border-color:var(--blue)}
+.lede{font-size:18px;max-width:900px;margin:0}.lede span{color:var(--muted)}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.g3>.tile,.g6>.tile{border:0;border-right:var(--b);border-bottom:var(--b)}
+.g3>.tile:last-child{border-right:0}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-bottom:var(--b)}
+.cmp{padding:20px;border-right:var(--b)}
+.cmp .px{font:400 clamp(44px,7vw,64px)/1 var(--f-display);letter-spacing:-.02em;margin:10px 0}
+.range{position:relative;height:18px;border:var(--b);margin:14px 0 6px}
+.range b{position:absolute;top:-6px;bottom:-6px;width:4px;background:var(--blue)}
+.rl{display:flex;justify-content:space-between;font:400 13px var(--f-mono)}
+.g6{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.g6>.tile:nth-child(2n){border-right:0}
+.g6 .fig{font-size:clamp(24px,3vw,32px)!important}
+.small{font-size:13px;color:var(--muted)}
+.tile.hl .small{color:var(--on-blue)}
+.idx{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));border-bottom:var(--b)}
+.idx a{border-right:var(--b);border-bottom:var(--b);padding:10px 14px;color:var(--ink);text-decoration:none;font:500 13px var(--f-mono);text-transform:uppercase;letter-spacing:.04em;min-height:44px}
+.idx a:hover{background:var(--blue);color:var(--on-blue)}
+.idx a span{color:var(--blue);margin-right:8px}.idx a:hover span{color:var(--on-blue)}
+section{border-bottom:var(--b)}
+.body{padding:20px}
+.body p{max-width:820px}
+a{color:inherit}
+a.src{font:500 12px var(--f-mono);white-space:nowrap;color:var(--blue);text-decoration:none}
+a.src:hover{text-decoration:underline}
+.scroll{overflow-x:auto;margin:10px 0 18px}
+.cu-row{display:grid;grid-template-columns:150px minmax(0,1fr);gap:14px;padding:9px 0;border-top:var(--b)}
+.cu-row:first-of-type{border-top:0}
+.cu-row .d{font:500 14px var(--f-mono)}
+.dl{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:0;border:var(--b)}
+.dl a{border-right:var(--b);border-bottom:var(--b);padding:16px;text-decoration:none;color:var(--ink);display:block;min-height:96px}
+.dl a:hover{background:var(--blue);color:var(--on-blue)}
+.dl .t{font:400 16px/1.2 var(--f-display);text-transform:uppercase;margin:6px 0}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));border:var(--b)}
+.card{border-right:var(--b);border-bottom:var(--b);padding:16px;display:grid;grid-template-columns:44px minmax(0,1fr);gap:10px}
+.card .k{font:600 26px/1 var(--f-mono);color:var(--blue)}
+.card.w .k{color:var(--red)}
+.note{border:var(--b);padding:12px 16px;margin:12px 0;font-size:14.5px}
+.note.warn{border-left:6px solid var(--red)}
+.note.info{border-left:6px solid var(--blue)}
+details{border:var(--b);margin:12px 0}
+summary{cursor:pointer;padding:10px 14px;font:500 13px var(--f-mono);text-transform:uppercase;letter-spacing:.06em;min-height:44px;display:flex;align-items:center}
+.tree{font:400 13px/1.8 var(--f-mono);padding:4px 16px 14px;white-space:pre-wrap;overflow-x:auto}
+.tree a{color:var(--blue);text-decoration:none}
+.bars{display:grid;gap:6px;margin:10px 0 20px}
+.bar{display:grid;grid-template-columns:90px minmax(0,1fr) 80px;gap:10px;align-items:center;font:400 13px var(--f-mono)}
+.bar .tr{position:relative;height:22px;border-left:var(--b)}
+.bar .tr i{position:absolute;top:0;bottom:0;background:var(--blue)}
+.bar .tr i.neg{background:var(--red)}
+.bar .v{text-align:right}
+.chartgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+.tl{list-style:none;padding:0;margin:0}
+.tl li{display:grid;grid-template-columns:130px minmax(0,1fr);gap:14px;padding:8px 0;border-top:var(--b)}
+.tl .d{font:500 13px var(--f-mono)}
+.badge{font:600 12px var(--f-mono);text-transform:uppercase;border:2px solid var(--ink);padding:3px 8px;display:inline-block}
+.badge.r{border-color:var(--red);color:var(--red)} .badge.b{border-color:var(--blue);color:var(--blue)}
+footer{padding:20px;font:400 13px/1.6 var(--f-mono)}
+.dossier dt{font:400 16px var(--f-display);text-transform:uppercase;margin-top:18px}
+.dossier dd{margin:6px 0 0}
+@media(max-width:760px){
+  .g3{grid-template-columns:minmax(0,1fr)} .g3>.tile{border-right:0}
+  .split{grid-template-columns:minmax(0,1fr)} .cmp{border-right:0;border-bottom:var(--b)}
+  .two{grid-template-columns:minmax(0,1fr)}
+  .cu-row,.tl li{grid-template-columns:minmax(0,1fr);gap:2px}
+  table{font-size:13px}
+}
+@media print{.btn{display:none}}
+</style>
+</head>
+<body>
+<div class="page">
+
+<div class="top">
+  <a href="#" aria-label="Companies">← Companies</a>
+  <div class="logo"><i></i>THE DATA ROOM</div>
+  <button class="btn" id="tg" type="button">DARK</button>
+</div>
+
+<div class="hero">
+  <h1>HEG Advanced Materials</h1>
+  <div class="pills">
+    <span class="pill">NSE: HEGAM</span><span class="pill">BSE: 509631</span><span class="pill">ISIN INE545A01024</span>
+    <span class="pill b">Electrodes &amp; Refractories (NSE industry)</span><span class="pill">Formerly HEG Limited</span>
+  </div>
+  <p class="lede">The company left behind after HEG's graphite electrode business was demerged on 1 Sep 2026: hydro and wind power, battery storage (Replus), and anode and graphene materials under construction (TACC). <span>Q2 FY27 continuing revenue ₹429.94 cr; board-approved and planned capex of about ₹5,500 cr, against net worth of ₹2,509.8 cr.</span></p>
+</div>
+
+<div class="g3">
+  <div class="tile"><div class="label">Market cap</div><div class="fig">₹11,978 cr</div><div class="small">NSE, 11 Dec 2026 15:15 IST · 32.98 cr shares <span class="tag filing">EXCHANGE</span></div></div>
+  <div class="tile"><div class="label">Revenue, Q2 FY27 (continuing, consol.)</div><div class="fig">₹429.94 cr</div><div class="small"><span class="up">▲ +144% YoY</span> vs ₹175.94 cr restated · <a class="src" href="https://nsearchives.nseindia.com/corporate/HEGAM_03112026231804_STEX.pdf" target="_blank" rel="noopener">Results filing ↗</a></div></div>
+  <div class="tile"><div class="label">Net profit, Q2 FY27 (continuing)</div><div class="fig">₹208.89 cr</div><div class="small">₹306.07 cr incl. ₹97.18 cr from demerged graphite (Jul–Aug) · other income ₹116.65 cr in quarter</div></div>
+</div>
+
+<div class="meta">Revenue and profit: Q2 FY27 (Jul–Sep 2026), consolidated · Face value ₹2 · CMP ₹363.10 · Filings to 11 Dec 2026 · Prices as of 11 Dec 2026, 15:15 IST (intraday, NSE)</div>
+
+<div class="split">
+  <div class="cmp">
+    <div class="label">CMP · Last traded, 11 Dec 2026, 15:15 IST (NSE)</div>
+    <div class="px">₹363.10</div>
+    <div class="down" style="font:500 15px var(--f-mono)">▼ −₹5.40 (−1.47%) on the day · prev close ₹368.50</div>
+    <div class="small" style="margin-top:6px">Day range ₹357.20–366.85 · 1-month +24.84% · NSE notes a &gt;25% close-to-close move in the previous 15 days</div>
+    <div class="label" style="margin-top:20px">52-week range (NSE, unadjusted)</div>
+    <div class="range" aria-label="CMP position in 52-week range"><b style="left:30.5%"></b></div>
+    <div class="rl"><span>Low ₹191.71 · 23 Oct 2026</span><span>High ₹753.90 · 1 Sep 2026</span></div>
+    <p class="small">The 52-week high was set before the 7 Sep 2026 record date, when each share still carried the graphite business. It is not comparable with today's price. Marker position: (363.10 − 191.71) ÷ (753.90 − 191.71) = 30.5%, our arithmetic.</p>
+  </div>
+  <div class="g6">
+    <div class="tile"><div class="label">Market cap</div><div class="fig">₹11,978 cr</div><div class="small">Free float ₹4,653 cr (NSE)</div></div>
+    <div class="tile"><div class="label">Shares (FV ₹2)</div><div class="fig">32.98 cr</div><div class="small">Paid-up ₹65.96 cr ÷ ₹2; was 19.30 cr before BEL merger</div></div>
+    <div class="tile"><div class="label">Revenue, H1 FY27 (continuing)</div><div class="fig">₹725.80 cr</div><div class="small">Only two post-scheme quarters exist, so no 4-quarter figure</div></div>
+    <div class="tile hl"><div class="label">Promoter holding</div><div class="fig">60.72%</div><div class="small">30 Sep 2026 · up from 56.28% via scheme allotment · 0 pledged</div></div>
+    <div class="tile"><div class="label">Volume so far</div><div class="fig">15.22 L</div><div class="small">₹55.05 cr traded · 36.91% delivery</div></div>
+    <div class="tile"><div class="label">Capex programme</div><div class="fig">~₹5,500 cr</div><div class="small">Anode, graphene, crucible, Replus, BESS · Q2 FY27 call <span class="tag company">COMPANY</span></div></div>
+  </div>
+</div>
+
+<div class="meta">Key facts: net worth ₹2,509.8 cr (30 Sep 2026, consol.) · cash &amp; bank ₹1,322.84 cr · borrowings ₹1,131.02 cr · NSE P/E 23.30 · listed 10 May 1995 · index NIFTY 1000</div>
+<div class="meta">Page built 11 Dec 2026 (v2: quarters, shareholding and annual report from filings) · latest filing included: 7 Dec 2026 (re-lodgement window) · filings after that date are not yet reviewed here · price is a snapshot, not live</div>
+
+<nav class="idx" aria-label="Contents">
+  <a href="#s01"><span>01</span>Coming up</a><a href="#s02"><span>02</span>Key downloads</a><a href="#s03"><span>03</span>Case and risks</a><a href="#s04"><span>04</span>Milestones</a>
+  <a href="#s05"><span>05</span>The demerger</a><a href="#s06"><span>06</span>Anode &amp; graphene</a><a href="#s07"><span>07</span>Replus / BESS</a><a href="#s08"><span>08</span>Hydro power</a>
+  <a href="#s09"><span>09</span>Results</a><a href="#s10"><span>10</span>Peers</a><a href="#s11"><span>11</span>From the books</a><a href="#s12"><span>12</span>Auditor &amp; notes</a>
+  <a href="#s13"><span>13</span>Ownership &amp; debt</a><a href="#s14"><span>14</span>Litigation &amp; tax</a><a href="#s15"><span>15</span>Scenarios</a><a href="#s16"><span>16</span>Management said</a>
+  <a href="#s17"><span>17</span>Media</a><a href="#s18"><span>18</span>Board</a><a href="#s19"><span>19</span>Timeline</a><a href="#s20"><span>20</span>Dossier</a><a href="#s21"><span>21</span>Library</a>
+</nav>
+
+<!-- 01 -->
+<section id="s01">
+<div class="section-bar"><span class="n">01</span><h2>Coming up</h2></div>
+<div class="body"><div class="coming-up">
+  <h2 style="font-size:20px;margin-bottom:10px">Dated events</h2>
+  <div class="cu-row"><div class="d">30 Dec 2026</div><div>Postal ballot e-voting closes 5 PM (ESOP 2026 of up to 98,93,970 options; new objects clause; extra ₹50 cr loan to Replus). Opened 1 Dec. <span class="tag filing">FILING</span> <a class="src" href="https://nsearchives.nseindia.com/corporate/HEGAM_30112026201755_3STEX_PostalBallotNotice03112026.pdf" target="_blank" rel="noopener">Notice ↗</a></div></div>
+  <div class="cu-row"><div class="d">by 1 Jan 2027</div><div>Postal ballot result (within 2 working days). The notice's Note 10 says "1 Jan 2026", which looks like a typo. <span class="tag filing">FILING</span></div></div>
+  <div class="cu-row"><div class="d">Q3 FY27 (by Dec 2026)</div><div>200 MWh BESS (GUVNL, Gujarat) targeted for commissioning; 64% complete at 30 Sep. <span class="tag company">COMPANY</span> <a class="src" href="https://nsearchives.nseindia.com/corporate/HEGAM_04112026210939_STEX_InvestorPresentation.pdf" target="_blank" rel="noopener">Presentation ↗</a></div></div>
+  <div class="cu-row"><div class="d">Jan–Feb 2027</div><div>Q3 FY27 results. No board-meeting date filed yet. <span class="tag filing">NOT YET FILED</span></div></div>
+  <div class="cu-row"><div class="d">31 Mar 2027</div><div>Indus Towers battery order ₹217.56 cr due for execution; Replus 5 GWh line COD target. <span class="tag filing">FILING</span> <span class="tag company">COMPANY</span></div></div>
+  <div class="cu-row"><div class="d">31 May 2027</div><div>Second Indus Towers order ₹127.35 cr due for execution. <span class="tag filing">FILING</span></div></div>
+  <div class="cu-row"><div class="d">Jun 2027</div><div>Anode Phase 1 (20,000 MT, Dewas) commercial commissioning target. Slide 20 of the deck says "Jun' FY28". <span class="tag company">COMPANY</span></div></div>
+</div></div>
+</section>
+
+<!-- 02 -->
+<section id="s02">
+<div class="section-bar"><span class="n">02</span><h2>Key downloads</h2></div>
+<div class="body"><div class="dl">
+  <a href="https://nsearchives.nseindia.com/corporate/HEGAM_03112026231804_STEX.pdf" target="_blank" rel="noopener"><div class="label">3 Nov 2026 · PDF</div><div class="t">Q2 FY27 results ↗</div><div class="small">Standalone + consolidated, limited review</div></a>
+  <a href="https://nsearchives.nseindia.com/corporate/HEGAM_04112026210939_STEX_InvestorPresentation.pdf" target="_blank" rel="noopener"><div class="label">4 Nov 2026 · 8.67 MB</div><div class="t">Investor presentation ↗</div><div class="small">First as HEG Advanced Materials</div></a>
+  <a href="https://nsearchives.nseindia.com/corporate/HEGAM_12112026193200_STEX_Transcript.pdf" target="_blank" rel="noopener"><div class="label">12 Nov 2026 · PDF</div><div class="t">Q2 FY27 call transcript ↗</div><div class="small">Call held 5 Nov 2026</div></a>
+  <a href="https://nsearchives.nseindia.com/corporate/HEG_24082026194638_FinalOutcome24082026.pdf" target="_blank" rel="noopener"><div class="label">24 Aug 2026 · PDF</div><div class="t">Scheme effective; record date ↗</div><div class="small">Board and KMP changes</div></a>
+  <a href="https://nsearchives.nseindia.com/corporate/HEGAM_06112026142616_StEX_TACC_Subsidy.pdf" target="_blank" rel="noopener"><div class="label">6 Nov 2026 · PDF</div><div class="t">₹609.50 cr ECMS approval ↗</div><div class="small">TACC anode project</div></a>
+  <a href="https://nsearchives.nseindia.com/corporate/HEGAM_29092026191038_STEX_CostOfAcquisition29092026.pdf" target="_blank" rel="noopener"><div class="label">29 Sep 2026 · PDF</div><div class="t">Cost-of-acquisition split ↗</div><div class="small">27.60% HEGAM / 72.40% HEG Ltd</div></a>
+</div>
+<p class="small">Annual report FY26 (old HEG): <a class="src" href="https://nsearchives.nseindia.com/corporate/HEG_25062026165516_Stxintimation_AnnualReport2026S.pdf" target="_blank" rel="noopener">PDF ↗</a>, 25 Jun 2026.</p></div>
+</section>
+
+<!-- 03 -->
+<section id="s03">
+<div class="section-bar"><span class="n">03</span><h2>The case and the risks</h2></div>
+<div class="body">
+<h3>The case for</h3>
+<div class="cards">
+  <div class="card"><div class="k">1</div><div>Q2 FY27 continuing revenue ₹429.94 cr vs ₹175.94 cr restated a year earlier, and continuing PAT ₹208.89 cr. <span class="tag filing">FILING</span> <a class="src" href="https://nsearchives.nseindia.com/corporate/HEGAM_03112026231804_STEX.pdf" target="_blank" rel="noopener">Results ↗</a></div></div>
+  <div class="card"><div class="k">2</div><div>The hydro assets (Malana 86 MW, AD Hydro 192 MW) and 14 MW of wind are described as debt-free, with "~₹300+ cr" of annual cash flow. <span class="tag company">COMPANY</span> <a class="src" href="https://nsearchives.nseindia.com/corporate/HEGAM_04112026210939_STEX_InvestorPresentation.pdf" target="_blank" rel="noopener">Deck ↗</a></div></div>
+  <div class="card"><div class="k">3</div><div>TACC received a government approval letter for a ₹609.50 cr ECMS incentive for its Dewas anode plant (6 Nov 2026). <span class="tag filing">FILING</span> <a class="src" href="https://nsearchives.nseindia.com/corporate/HEGAM_06112026142616_StEX_TACC_Subsidy.pdf" target="_blank" rel="noopener">Filing ↗</a></div></div>
+  <div class="card"><div class="k">4</div><div>Two non-binding anode MoUs in November: up to 40,000 t with a global cell maker, and up to 30% of Phase 1 with a global auto OEM. Neither customer is named. <span class="tag filing">FILING</span> <a class="src" href="https://nsearchives.nseindia.com/corporate/HEGAM_12112026085829_StEX_Cell_Customer_MediaRelease.pdf" target="_blank" rel="noopener">12 Nov ↗</a> <a class="src" href="https://nsearchives.nseindia.com/corporate/HEGAM_16112026085813_StEX_TACC_PressRelease16112026.pdf" target="_blank" rel="noopener">16 Nov ↗</a></div></div>
+  <div class="card"><div class="k">5</div><div>Replus has two disclosed Indus Towers battery orders worth ₹344.91 cr incl. GST (₹217.56 cr + ₹127.35 cr), plus an MoU with EKA Mobility for up to 3 GWh in FY28. <span class="tag filing">FILING</span></div></div>
+  <div class="card"><div class="k">6</div><div>Consolidated cash and bank of ₹1,322.84 cr against borrowings of ₹1,131.02 cr at 30 Sep 2026: net cash ₹191.82 cr, our arithmetic. <span class="tag filing">FILING</span></div></div>
+  <div class="card"><div class="k">7</div><div>Promoter-group entities bought on market in Nov 2026 (LNJ Leasing 3,48,000 shares; Redrose Vaniya 2,90,860 shares). <span class="tag filing">FILING</span> <a class="src" href="https://nsearchives.nseindia.com/corporate/HEGAM_25112026183420_STEX_IntimationReg7_2.pdf" target="_blank" rel="noopener">Reg 7(2) ↗</a></div></div>
+</div>
+<h3>What to weigh against it</h3>
+<div class="cards">
+  <div class="card w"><div class="k">1</div><div>Other income was ₹116.65 cr of the ₹278.53 cr Q2 pre-tax profit (42%, our arithmetic). The CFO said about 40% of Q2 Power segment profit was one-time (deemed-ISTS arrears, an insurance receipt). <span class="tag company">COMPANY</span></div></div>
+  <div class="card w"><div class="k">2</div><div>Capex of about ₹5,500 cr is 2.2× net worth of ₹2,509.8 cr (our arithmetic). Funding mix (debt / equity / internal) was not stated on the call. <span class="tag company">COMPANY</span></div></div>
+  <div class="card w"><div class="k">3</div><div>BESS segment made a loss: −₹1.80 cr in Q2 and −₹15.21 cr in H1 FY27. Management guides ~10% EBITDA for this business. <span class="tag filing">FILING</span></div></div>
+  <div class="card w"><div class="k">4</div><div>Anode and graphene earn no revenue yet; all customer agreements disclosed so far are non-binding MoUs or LOIs. <span class="tag filing">FILING</span></div></div>
+  <div class="card w"><div class="k">5</div><div>Hydro earnings depend on merchant power prices, monsoon, and a Himachal land revenue levy (exposure ₹27.24 cr at 30 Sep, not provided for). <span class="tag filing">FILING</span></div></div>
+  <div class="card w"><div class="k">6</div><div>Results before Q2 FY27 include the graphite business and are not comparable; the company says so itself. <span class="tag filing">FILING</span></div></div>
+</div>
+</div>
+</section>
+
+<!-- 04 -->
+<section id="s04">
+<div class="section-bar"><span class="n">04</span><h2>Milestones to watch</h2></div>
+<div class="body"><div class="scroll"><table>
+<thead><tr><th>Milestone</th><th>Where it stands in the filings</th><th>What would show progress</th><th>Source</th></tr></thead>
+<tbody>
+<tr><td>Anode Phase 1, 20,000 MT</td><td>61% complete overall (process building 72.25%); revised cost ~₹2,350 cr; COD Jun 2027</td><td>Commissioning filing; first commercial dispatch; a binding supply contract</td><td><span class="tag company">COMPANY</span> <a class="src" href="https://nsearchives.nseindia.com/corporate/HEGAM_04112026210939_STEX_InvestorPresentation.pdf" target="_blank" rel="noopener">Deck ↗</a></td></tr>
+<tr><td>Anode Phase 2, to 44,000 MT</td><td>Board-approved 3 Nov 2026, ~₹1,606 cr; COD Mar 2029</td><td>Order placement, land/permits, financial closure</td><td><span class="tag filing">FILING</span> <a class="src" href="https://nsearchives.nseindia.com/corporate/HEGAM_03112026233818_STEX.pdf" target="_blank" rel="noopener">Outcome ↗</a></td></tr>
+<tr><td>Graphene, 500 MT</td><td>10 t pilot running; ~₹500 cr; 90 t of orders/LOIs; 300 t awaits land/environmental permits; Sep 2028</td><td>Permits for second phase; revenue from H2 FY28</td><td><span class="tag company">COMPANY</span></td></tr>
+<tr><td>Crucible plant, 80,000 units/yr</td><td>~₹475 cr; Sep 2028</td><td>Construction start</td><td><span class="tag filing">FILING</span></td></tr>
+<tr><td>Replus 5 GWh line</td><td>1 GWh existing; 5 GWh COD target Mar 2027</td><td>Commissioning filing; BESS segment turning profitable</td><td><span class="tag company">COMPANY</span></td></tr>
+<tr><td>200 MWh BESS IPP, Gujarat</td><td>64% complete; 12-year GUVNL licence; Q3 FY27</td><td>COD announcement</td><td><span class="tag company">COMPANY</span></td></tr>
+<tr><td>ECMS incentive ₹609.50 cr</td><td>Approval letter received, subject to scheme conditions</td><td>Disbursement; conditions met</td><td><span class="tag filing">FILING</span></td></tr>
+<tr><td>Remaining 51% of Malana Power</td><td>CYHPL "considering" acquiring it</td><td>A signed agreement</td><td><span class="tag filing">FILING</span></td></tr>
+</tbody></table></div></div>
+</section>
+
+<!-- 05 -->
+<section id="s05">
+<div class="section-bar"><span class="n">05</span><h2>The demerger: what the company now is</h2></div>
+<div class="body">
+<p><span class="badge b">Effective 1 Sep 2026</span> A composite scheme sanctioned by NCLT Indore on 13 Aug 2026 did two things at once. The graphite electrode business moved to HEG Graphite Limited (renamed HEG Limited on 12 Oct 2026, listed 27 Nov 2026 as NSE HEGRAPHITE / BSE 544896). Bhilwara Energy Limited (BEL), the promoter group's hydro company, was merged into the listed company, which became HEG Advanced Materials. Appointed date: 1 Apr 2024. <span class="tag filing">FILING</span> <a class="src" href="https://nsearchives.nseindia.com/corporate/HEG_24082026194638_FinalOutcome24082026.pdf" target="_blank" rel="noopener">Outcome ↗</a></p>
+<div class="scroll"><table>
+<thead><tr><th>Item</th><th>What the filings say</th><th>Source</th></tr></thead>
+<tbody>
+<tr><td>Demerger ratio</td><td>1 HEG Graphite share (₹2) for every 1 HEG share (₹2); record date 7 Sep 2026; allotted 11 Sep 2026</td><td><span class="tag filing">FILING</span> <a class="src" href="https://nsearchives.nseindia.com/corporate/HEGAM_29092026191038_STEX_CostOfAcquisition29092026.pdf" target="_blank" rel="noopener">↗</a></td></tr>
+<tr><td>BEL merger ratio</td><td>8 HEG shares (₹2) for every 7 BEL shares (₹10), HEG's own BEL holding excluded</td><td><span class="tag filing">FILING</span></td></tr>
+<tr><td>Share count</td><td>19.30 cr before → 32.98 cr after; 13.68 cr new shares, our arithmetic</td><td>our arithmetic</td></tr>
+<tr><td>Cost of acquisition split</td><td>27.60% HEG Advanced Materials · 72.40% HEG Ltd (graphite)</td><td><span class="tag filing">FILING</span></td></tr>
+<tr><td>Promoter holding</td><td>56.28% → 60.72% via scheme allotment (exempt under SAST Reg 10(1)(d)(ii))</td><td><span class="tag filing">FILING</span> <a class="src" href="https://nsearchives.nseindia.com/corporate/team_bbodade_17092026193201_HEG.pdf" target="_blank" rel="noopener">↗</a></td></tr>
+<tr><td>NSE symbol</td><td>HEG → HEGAM (exchange circular, 16 Sep 2026); BSE code 509631 unchanged</td><td><span class="tag filing">FILING</span> <a class="src" href="https://nsearchives.nseindia.com/corporate/smamodia_16092026174640_CML76359.pdf" target="_blank" rel="noopener">↗</a></td></tr>
+<tr><td>Stake in HEG Ltd (graphite)</td><td>Not found in the filings we hold; not stated on the Q2 call</td><td>—</td></tr>
+</tbody></table></div>
+<h3>What this room checked on the identifiers</h3>
+<div class="note info">The NSE live quote (11 Dec 2026) shows HEGAM, ISIN INE545A01024, industry "Electrodes &amp; Refractories". Company letters carry BSE 509631 / NSE HEGAM. <b>No mismatch</b> with the inputs. Two small conflicts: one press page prints ISIN INE545A01016 (the pre-split ISIN), and the CIN reads L23109MP1972PLC008250 in the 2 Sep letter but L35100MP1972PLC008290 in the Nov postal ballot notice (CIN change filed 29 Oct 2026). This page follows NSE.</div>
+<details><summary>▾ Documents — demerger (6)</summary><div class="tree">Demerger/
+├─ <a href="https://nsearchives.nseindia.com/corporate/HEG_24082026194638_FinalOutcome24082026.pdf" target="_blank" rel="noopener">Board outcome, record date</a> · 24 Aug 2026
+├─ <a href="https://nsearchives.nseindia.com/corporate/HEG_02092026194518_HEGAM_STEX.pdf" target="_blank" rel="noopener">Name change to HEG Advanced Materials</a> · 2 Sep 2026
+├─ <a href="https://nsearchives.nseindia.com/corporate/smamodia_16092026174640_CML76359.pdf" target="_blank" rel="noopener">Name and symbol change (NSE)</a> · 16 Sep 2026
+├─ <a href="https://nsearchives.nseindia.com/corporate/team_bbodade_17092026193201_HEG.pdf" target="_blank" rel="noopener">SAST Reg 10(6) disclosure</a> · 17 Sep 2026
+├─ <a href="https://nsearchives.nseindia.com/corporate/HEGAM_29092026191038_STEX_CostOfAcquisition29092026.pdf" target="_blank" rel="noopener">Cost of acquisition</a> · 29 Sep 2026
+└─ <a href="https://nsearchives.nseindia.com/corporate/HEGAM_13102026153450_StEX_HEGGtoHEG__13102026.pdf" target="_blank" rel="noopener">HEG Graphite renamed HEG Ltd</a> · 13 Oct 2026</div></details>
+</div>
+</section>
+
+<!-- 06 -->
+<section id="s06">
+<div class="section-bar"><span class="n">06</span><h2>Anode and graphene (TACC)</h2></div>
+<div class="body">
+<p><span class="badge r">Pre-revenue</span> TACC Limited, a wholly owned subsidiary, is building a synthetic-graphite anode plant at Sirsoda, Dewas (MP). A 200 MT demo plant has run at Mandideep for about 12 months. <span class="tag company">COMPANY</span></p>
+<div class="scroll"><table>
+<thead><tr><th>Project</th><th>Location</th><th>Size</th><th>Cost ₹ cr</th><th>Stage</th><th>Timeline</th></tr></thead>
+<tbody>
+<tr><td>Anode Phase 1</td><td>Dewas, MP</td><td class="num">20,000 MT/yr</td><td class="num">~2,350</td><td>61% built</td><td>Jun 2027</td></tr>
+<tr><td>Anode Phase 2</td><td>Dewas, MP</td><td class="num">+24,000 MT</td><td class="num">~1,606</td><td>Board-approved</td><td>Mar 2029</td></tr>
+<tr><td>Graphene</td><td>Not disclosed</td><td class="num">500 MT/yr</td><td class="num">~500</td><td>10 t pilot</td><td>Sep 2028</td></tr>
+<tr><td>Crucibles</td><td>Not disclosed</td><td class="num">80,000 units/yr</td><td class="num">~475</td><td>Board-approved</td><td>Sep 2028</td></tr>
+</tbody></table></div>
+<h3>Customer agreements (company filings)</h3>
+<div class="scroll"><table>
+<thead><tr><th>Date</th><th>Counterparty</th><th>What</th><th>Volume</th><th>Status</th><th>Source</th></tr></thead>
+<tbody>
+<tr><td>12 Nov 2026</td><td>Global Li-ion cell maker (unnamed)</td><td>Long-term anode supply + joint R&amp;D</td><td class="num">up to 40,000 t</td><td>Non-binding MoU</td><td><a class="src" href="https://nsearchives.nseindia.com/corporate/HEGAM_12112026085829_StEX_Cell_Customer_MediaRelease.pdf" target="_blank" rel="noopener">Filing ↗</a></td></tr>
+<tr><td>16 Nov 2026</td><td>Global automotive OEM (unnamed)</td><td>Anode supply framework</td><td class="num">up to 30% of Ph 1</td><td>Non-binding MoU</td><td><a class="src" href="https://nsearchives.nseindia.com/corporate/HEGAM_16112026085813_StEX_TACC_PressRelease16112026.pdf" target="_blank" rel="noopener">Filing ↗</a></td></tr>
+<tr><td>6 Nov 2026</td><td>MeitY (ECMS)</td><td>Incentive approval letter</td><td class="num">₹609.50 cr</td><td>Approved, conditions apply</td><td><a class="src" href="https://nsearchives.nseindia.com/corporate/HEGAM_06112026142616_StEX_TACC_Subsidy.pdf" target="_blank" rel="noopener">Filing ↗</a></td></tr>
+</tbody></table></div>
+<h3>Mentioned by the company, not in a filing of their own</h3>
+<div class="scroll"><table>
+<thead><tr><th>Claim</th><th>Where</th><th>Status in this room</th></tr></thead>
+<tbody>
+<tr><td>3–4 signed LOIs, 3–4 more expected; 100,000+ t of MOUs in advanced talks</td><td>Q2 call, 5 Nov 2026</td><td><span class="tag company">COMPANY CLAIM</span> no counterparties named</td></tr>
+<tr><td>Customer volumes under discussion: 10–12K t (2027) to 50–60K t (2030)</td><td>Deck, slide on demand</td><td><span class="tag company">COMPANY CLAIM</span></td></tr>
+<tr><td>Anode EBITDA margin 28–33%; &gt;35% with crucibles; first-year utilisation 35%</td><td>Q2 call</td><td><span class="tag company">COMPANY CLAIM</span></td></tr>
+<tr><td>Graphene 90 t confirmed orders/LOIs (paints 21, concrete 15, international 54)</td><td>Deck</td><td><span class="tag company">COMPANY CLAIM</span></td></tr>
+</tbody></table></div>
+<p class="small">Analyst plant visit to TACC Dewas was scheduled for 4 Dec 2026 <a class="src" href="https://nsearchives.nseindia.com/corporate/HEGAM_28112026231553_StEX_TACC_plantVisit_investors.pdf" target="_blank" rel="noopener">↗</a>. No outcome filing found.</p>
+<details><summary>▾ Documents — TACC (5)</summary><div class="tree">TACC/
+├─ <a href="https://nsearchives.nseindia.com/corporate/HEGAM_06112026142616_StEX_TACC_Subsidy.pdf" target="_blank" rel="noopener">ECMS approval</a> · 6 Nov 2026
+├─ <a href="https://nsearchives.nseindia.com/corporate/HEGAM_11112026085043_StEX_TACC_Subsidy_Press_release.pdf" target="_blank" rel="noopener">ECMS press release</a> · 11 Nov 2026
+├─ <a href="https://nsearchives.nseindia.com/corporate/HEGAM_12112026085829_StEX_Cell_Customer_MediaRelease.pdf" target="_blank" rel="noopener">Cell-maker MoU</a> · 12 Nov 2026
+├─ <a href="https://nsearchives.nseindia.com/corporate/HEGAM_16112026085813_StEX_TACC_PressRelease16112026.pdf" target="_blank" rel="noopener">Auto OEM MoU</a> · 16 Nov 2026
+└─ <a href="https://nsearchives.nseindia.com/corporate/HEGAM_28112026231553_StEX_TACC_plantVisit_investors.pdf" target="_blank" rel="noopener">Plant visit notice</a> · 28 Nov 2026</div></details>
+</div>
+</section>
+
+<!-- 07 -->
+<section id="s07">
+<div class="section-bar"><span class="n">07</span><h2>Replus and battery storage</h2></div>
+<div class="body">
+<p>Replus Engitech Pvt Ltd (74% held) makes BESS containers and EV packs from a 1 GWh Pune facility. It made ₹215.51 cr of segment revenue in Q2 FY27 and a segment loss of ₹1.80 cr. <span class="tag filing">FILING</span></p>
+<div class="scroll"><table>
+<thead><tr><th>Date</th><th>Customer</th><th>What</th><th class="num">₹ crore</th><th>Status</th><th>Terms</th><th>Source</th></tr></thead>
+<tbody>
+<tr><td>18 Sep 2026</td><td>Indus Towers</td><td>Li-ion battery banks</td><td class="num">217.56</td><td>Order</td><td>Incl. GST; by 31 Mar 2027</td><td><a class="src" href="https://nsearchives.nseindia.com/corporate/HEGAM_18092026183630_StEX_Order_REPlus_revised18092026.pdf" target="_blank" rel="noopener">Filing ↗</a></td></tr>
+<tr><td>1 Oct 2026</td><td>Indus Towers</td><td>Li-ion battery banks</td><td class="num">127.35</td><td>Order</td><td>Incl. GST; by 31 May 2027</td><td><a class="src" href="https://nsearchives.nseindia.com/corporate/HEGAM_01102026134352_StEX_Order_REPlus_01102026.pdf" target="_blank" rel="noopener">Filing ↗</a></td></tr>
+<tr><td>1 Dec 2026</td><td>EKA Mobility</td><td>Packs for ~5,000 buses + 4,000 trucks</td><td class="num">n/d</td><td>MoU, subject to definitive agreements</td><td>Up to 3 GWh in FY28</td><td><a class="src" href="https://nsearchives.nseindia.com/corporate/HEGAM_01122026111755_STEX_IKAMobilityPressRelease.pdf" target="_blank" rel="noopener">Filing ↗</a></td></tr>
+</tbody></table></div>
+<div class="note warn">Related-party lending: the company has lent Replus ₹80.50 cr in FY26, and the postal ballot seeks to raise the revolving limit to ₹130 cr (9%, unsecured, on demand). <span class="tag filing">FILING</span></div>
+<p class="small">Management: business 70–80% EPC today, moving to 50:50 next year; EBITDA ~10% ± 1–2%; no order-book value given; "stretched" EPC working capital. <span class="tag company">COMPANY</span></p>
+</div>
+</section>
+
+<!-- 08 -->
+<section id="s08">
+<div class="section-bar"><span class="n">08</span><h2>Hydro and wind power</h2></div>
+<div class="body">
+<div class="scroll"><table>
+<thead><tr><th>Asset</th><th>Location</th><th class="num">MW</th><th>Since</th><th>Holder</th><th>Notes</th></tr></thead>
+<tbody>
+<tr><td>Malana Power (MPCL)</td><td>Himachal Pradesh</td><td class="num">86</td><td>2001</td><td>51% held by BEL (now merged in) + 49% bought from Statkraft by CYHPL, a wholly owned subsidiary, 17 Nov 2025 <a class="src" href="https://www.indiaratings.co.in/pressrelease/83197" target="_blank" rel="noopener">Ind-Ra ↗</a></td><td>Flood (Aug 2024) insurance: ₹44.90 cr ad hoc received to date</td></tr>
+<tr><td>AD Hydro (ADHPL)</td><td>Himachal Pradesh</td><td class="num">192</td><td>2010</td><td>100% held by Malana Power (Ind-Ra)</td><td>175 km line recognised as deemed ISTS back to Aug 2011</td></tr>
+<tr><td>Wind</td><td>Maharashtra</td><td class="num">14</td><td>2014</td><td>Company</td><td>13-year PPA with MSEDCL</td></tr>
+<tr><td>BESS IPP</td><td>Gujarat</td><td class="num">200 MWh</td><td>Q3 FY27 target</td><td>Group</td><td>Capacity tariff, GUVNL</td></tr>
+</tbody></table></div>
+<p>Power segment revenue Q2 FY27 ₹212.20 cr; segment result ₹190.52 cr (H1: ₹399.38 cr and ₹306.53 cr). Management says output is ~1 bn units a year (normative), 80% saleable, priced at ₹6–6.5/unit now, and that 75% comes in H1. That makes Q3 and Q4 seasonally weaker. <span class="tag filing">FILING</span> <span class="tag company">COMPANY</span></p>
+<p class="small">Ownership is from Ind-Ra's May 2026 rationale <span class="tag third">RATING AGENCY</span>; the results note separately says CYHPL "is considering" buying the remaining 51%, which reads as conflicting with BEL already holding it. Not resolved in the filings we hold. Ind-Ra also notes BEL was raising ₹500 cr from investors led by Singularity AMC, with about ₹325 cr still to come; its status after the merger is not disclosed.</p>
+</div>
+</section>
+
+<!-- 09 -->
+<section id="s09">
+<div class="section-bar"><span class="n">09</span><h2>Results and trends</h2></div>
+<div class="body">
+<div class="note warn"><b>Read this first.</b> Q1 FY26 to Q1 FY27 below are HEG Limited's consolidated figures as reported <i>with</i> the graphite electrode business. Q2 FY27 is the first quarter reported on the new basis: graphite is "discontinued" and BEL's power business is in. The two sets are not comparable. The company says the same.</div>
+<h3>Quarterly, consolidated, ₹ crore (as reported)</h3>
+<div class="scroll"><table>
+<thead><tr><th>Quarter</th><th class="num">Q1 FY26</th><th class="num">Q2 FY26</th><th class="num">Q3 FY26</th><th class="num">Q4 FY26</th><th class="num">Q1 FY27</th><th class="num">Q2 FY27*</th></tr></thead>
+<tbody>
+<tr><td>Basis</td><td class="num">old HEG</td><td class="num">old HEG</td><td class="num">old HEG</td><td class="num">old HEG</td><td class="num">old HEG</td><td class="num">HEGAM cont.</td></tr>
+<tr><td>Revenue from operations</td><td class="num">616.93</td><td class="num">699.22</td><td class="num">656.33</td><td class="num">603.21‡</td><td class="num">680.79</td><td class="num">429.94</td></tr>
+<tr><td>EBITDA excl. other income</td><td class="num">105.43</td><td class="num">118.35</td><td class="num">142.34</td><td class="num down">−148.29</td><td class="num">150.58</td><td class="num">196.13</td></tr>
+<tr><td>EBITDA margin</td><td class="num">17.1%</td><td class="num">16.9%</td><td class="num">21.7%</td><td class="num">n/m</td><td class="num">22.1%</td><td class="num">45.6%</td></tr>
+<tr><td>Other income</td><td class="num">66.92</td><td class="num">112.29</td><td class="num">101.96</td><td class="num">39.89</td><td class="num">43.56</td><td class="num">116.65</td></tr>
+<tr><td>Finance cost</td><td class="num">8.18</td><td class="num">8.92</td><td class="num">9.39</td><td class="num">10.72†</td><td class="num">9.97</td><td class="num">19.71</td></tr>
+<tr><td>Depreciation</td><td class="num">53.05</td><td class="num">53.75</td><td class="num">53.90</td><td class="num">52.59†</td><td class="num">49.59</td><td class="num">14.54</td></tr>
+<tr><td>Exceptional items</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td></tr>
+<tr><td>PBT (before associates)</td><td class="num">111.12</td><td class="num">167.97</td><td class="num">181.01</td><td class="num down">−171.71</td><td class="num">134.58</td><td class="num">278.53</td></tr>
+<tr><td>Share of associates/JVs</td><td class="num">16.34</td><td class="num">7.26</td><td class="num">65.14</td><td class="num">26.77</td><td class="num">30.50</td><td class="num">0</td></tr>
+<tr><td>PAT (total)</td><td class="num">104.83</td><td class="num">143.33</td><td class="num">206.97</td><td class="num down">−113.77</td><td class="num">122.34</td><td class="num">306.07</td></tr>
+<tr><td>— of which continuing</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">208.89</td></tr>
+<tr><td>EPS ₹ (total)</td><td class="num">5.43</td><td class="num">7.43</td><td class="num">10.72</td><td class="num down">−5.90</td><td class="num">6.34</td><td class="num">9.73</td></tr>
+<tr><td>Source</td><td class="num"><a class="src" href="https://nsearchives.nseindia.com/corporate/ixbrl/INTEGRATED_FILING_INDAS_107503_30072025193852_iXBRL_WEB.html" target="_blank" rel="noopener">Filing ↗</a></td><td class="num"><a class="src" href="https://nsearchives.nseindia.com/corporate/ixbrl/INTEGRATED_FILING_INDAS_125765_10112025211547_iXBRL_WEB.html" target="_blank" rel="noopener">Filing ↗</a></td><td class="num"><a class="src" href="https://nsearchives.nseindia.com/corporate/ixbrl/INTEGRATED_FILING_INDAS_141791_10022026212216_iXBRL_WEB.html" target="_blank" rel="noopener">Filing ↗</a></td><td class="num"><a class="src" href="https://nsearchives.nseindia.com/corporate/ixbrl/INTEGRATED_FILING_INDAS_154438_29042026212706_iXBRL_WEB.html" target="_blank" rel="noopener">Filing ↗</a></td><td class="num"><a class="src" href="https://nsearchives.nseindia.com/corporate/ixbrl/INTEGRATED_FILING_INDAS_177013_22072026182949_iXBRL_WEB.html" target="_blank" rel="noopener">Filing ↗</a></td><td class="num"><a class="src" href="https://nsearchives.nseindia.com/corporate/ixbrl/INTEGRATED_FILING_INDAS_209599_04112026181931_iXBRL_WEB.html" target="_blank" rel="noopener">Filing ↗</a></td></tr>
+</tbody></table></div>
+<p class="small">All columns are now from NSE integrated (XBRL) filings <span class="tag filing">FILING</span>. EBITDA excl. other income = revenue − (total expenses − finance − depreciation), our arithmetic. * Q2 FY27 is continuing operations only. † Q4 finance and depreciation from an aggregator; the Q4 filing gives only totals. ‡ Conflict: the Q4 column reads ₹603.21 cr, but FY26 revenue (₹2,568.50 cr) less the 9-month figure (₹1,972.48 cr) gives ₹596.02 cr. This page shows the filed column and flags the gap. Q1 FY26 PAT is ₹104.83 cr in the filing; a press report (Angel One) gives ₹99.81 cr. Ind-Ra links the Q4 FY26 loss partly to a ₹72.3 cr foreign-exchange loss for FY26 from rupee depreciation in Q4 <a class="src" href="https://www.indiaratings.co.in/pressrelease/83197" target="_blank" rel="noopener">Ind-Ra ↗</a>.</p>
+
+<h3>Period table, HEGAM continuing operations, consolidated (₹ crore)</h3>
+<div class="scroll"><table>
+<thead><tr><th>Line</th><th class="num">Q2 FY27</th><th class="num">Q1 FY27 (derived)</th><th class="num">Q2 FY26 (restated)</th><th class="num">H1 FY27</th><th>FY26</th></tr></thead>
+<tbody>
+<tr><td>Revenue</td><td class="num">429.94</td><td class="num">295.86</td><td class="num">175.94</td><td class="num">725.80</td><td>Not restated in the filings we hold</td></tr>
+<tr><td>Other income</td><td class="num">116.65</td><td class="num">28.32</td><td class="num">50.37</td><td class="num">144.97</td><td></td></tr>
+<tr><td>EBITDA (company, incl. other income)</td><td class="num">312.78</td><td class="num">125.22</td><td class="num">n/d</td><td class="num">438.00</td><td></td></tr>
+<tr><td>PAT, continuing</td><td class="num">208.89</td><td class="num">60.18</td><td class="num">n/d</td><td class="num">269.07</td><td></td></tr>
+<tr><td>PAT, discontinued (graphite)</td><td class="num">97.18</td><td class="num">95.15</td><td class="num">—</td><td class="num">192.33</td><td></td></tr>
+</tbody></table></div>
+<p class="small">Q1 FY27 = H1 − Q2, our arithmetic. Q2 FY26 restated revenue and total income (₹226.31 cr) are from <a class="src" href="https://www.sahi.com/news/heg-advanced-materials-q2-consolidated-net-profit-rises-to-300-crore-on-430-crore-revenue" target="_blank" rel="noopener">press ↗</a> <span class="tag third">THIRD PARTY</span>; other income = 226.31 − 175.94.</p>
+
+<h3>Segments, Q2 FY27 (₹ crore)</h3>
+<div class="scroll"><table>
+<thead><tr><th>Segment</th><th class="num">Revenue Q2</th><th class="num">Result Q2</th><th class="num">Revenue H1</th><th class="num">Result H1</th></tr></thead>
+<tbody>
+<tr><td>Power (continuing)</td><td class="num">212.20</td><td class="num">190.52</td><td class="num">399.38</td><td class="num">306.53</td></tr>
+<tr><td>BESS (continuing)</td><td class="num">215.51</td><td class="num down">−1.80</td><td class="num">326.27</td><td class="num down">−15.21</td></tr>
+<tr><td>Graphite (discontinued, to 31 Aug)</td><td class="num">526.45</td><td class="num">86.42</td><td class="num">1,204.22</td><td class="num">219.48</td></tr>
+</tbody></table></div>
+<p class="small">Segment revenue includes inter-segment items; continuing segment revenue (427.71) is close to but not equal to reported revenue (429.94). <span class="tag filing">FILING</span></p>
+
+<div class="chartgrid">
+<div><div class="label">Revenue, ₹ cr (Q2 FY27 = continuing only)</div><div class="bars" id="cRev"></div></div>
+<div><div class="label">PAT, ₹ cr (total)</div><div class="bars" id="cPat"></div></div>
+</div>
+
+<h3>Profit bridge, Q2 FY27 (₹ crore)</h3>
+<div class="scroll"><table><tbody>
+<tr><td>Operating EBITDA (excl. other income)</td><td class="num">196.13</td></tr>
+<tr><td>+ Other income (deemed-ISTS arrears, insurance, treasury)</td><td class="num">116.65</td></tr>
+<tr><td>− Finance cost</td><td class="num">19.71</td></tr>
+<tr><td>− Depreciation</td><td class="num">14.54</td></tr>
+<tr><td>= PBT</td><td class="num">278.53</td></tr>
+<tr><td>− Tax</td><td class="num">69.64</td></tr>
+<tr><td>= PAT continuing</td><td class="num">208.89</td></tr>
+<tr><td>+ Discontinued graphite (Jul–Aug)</td><td class="num">97.18</td></tr>
+<tr><td>= Total PAT</td><td class="num">306.07</td></tr>
+</tbody></table></div>
+<div class="two">
+<div><h3>What management says</h3><p>Q2 is the first clean quarter of a "research to revenue" platform; hydro gives steady cash; FY29–30 steady-state revenue of ₹7,500–8,200 cr with 25–28% group EBITDA margin (CFO, 5 Nov 2026). <span class="tag company">COMPANY</span></p></div>
+<div><h3>What it leaves out</h3><p>A funding plan for ~₹5,500 cr of capex; the order-book value at Replus; the stake held in HEG Ltd, if any; the size of one-time items in other income beyond "about 40%" of Power profit.</p></div>
+</div>
+</div>
+</section>
+
+<!-- 10 -->
+<section id="s10">
+<div class="section-bar"><span class="n">10</span><h2>Industry and peers</h2></div>
+<div class="body">
+<p>No listed company matches the mix of hydro, BESS and anode. The peers below cover each part: graphite (HEG Ltd, Graphite India), anode/carbon materials (Himadri), and batteries (Amara Raja). Epsilon Advanced Materials, a direct anode competitor, is unlisted.</p>
+<div class="scroll"><table>
+<thead><tr><th>Company</th><th class="num">Revenue Q2 FY27</th><th class="num">vs Q2 FY26</th><th class="num">PAT Q2 FY27</th><th class="num">vs Q2 FY26</th><th class="num">Profit margin</th><th class="num">Mkt cap 11/12</th><th>Source</th></tr></thead>
+<tbody>
+<tr><td><b>HEG Advanced Materials</b> (continuing)</td><td class="num">429.94</td><td class="num up">+144.4%</td><td class="num">208.89</td><td class="num">n/d</td><td class="num">48.6%</td><td class="num">11,978</td><td><span class="tag filing">FILING</span></td></tr>
+<tr><td>HEG Ltd (graphite, HEGRAPHITE)</td><td class="num">~740.40</td><td class="num">~+6.2%</td><td class="num">~154.77</td><td class="num">uncertain</td><td class="num">~20.9%</td><td class="num">11,858</td><td><a class="src" href="https://nsearchives.nseindia.com/corporate/HEGAM_30102026184640_StEX_HEGFinancials.pdf" target="_blank" rel="noopener">Filing (scan) ↗</a></td></tr>
+<tr><td>Graphite India</td><td class="num">826</td><td class="num up">+13.3%</td><td class="num">94</td><td class="num up">+23.7%</td><td class="num">11.4%</td><td class="num">15,881</td><td><span class="tag third">3RD</span> <a class="src" href="https://www.indianchemicalnews.com/general/graphite-india-q2-fy27-pat-surges-24-to-rs-97-cr-32512" target="_blank" rel="noopener">↗</a></td></tr>
+<tr><td>Himadri Speciality Chemical</td><td class="num">1,691</td><td class="num up">+57.9%</td><td class="num">232</td><td class="num up">+31.1%</td><td class="num">13.7%</td><td class="num">30,403</td><td><span class="tag third">3RD</span> <a class="src" href="https://craytheon.com/stocks/himadri-speciality/quarterly-results/" target="_blank" rel="noopener">↗</a></td></tr>
+<tr><td>Amara Raja Energy &amp; Mobility</td><td class="num">4,108.71</td><td class="num up">+18.5%</td><td class="num">152.48</td><td class="num down">−44.9%</td><td class="num">3.7%</td><td class="num">13,048</td><td><span class="tag third">3RD</span> <a class="src" href="https://ackodrive.com/news/amara-raja-energy-q2-net-profit-falls-45-to-152-crore-revenue-grows-18-5/" target="_blank" rel="noopener">↗</a></td></tr>
+</tbody></table></div>
+<p class="small">All consolidated, ₹ crore. Market caps from NSE quote pages, 11 Dec 2026: HEGAM at 15:15 IST, peers at 13:56 IST (peers refresh at the 4:13 PM run). Margins and % changes are our arithmetic. HEG Ltd figures come from a poor scan and are approximate; another source prints Q2 PAT ₹156.51 cr. Graphite India PAT is ₹94 cr in the article body and ₹97 cr in its headline; this page uses ₹94 cr.</p>
+<h3>Sector KPIs</h3>
+<div class="scroll"><table>
+<thead><tr><th>Company</th><th>KPI</th><th>Figure</th><th>As of</th><th>What it covers</th></tr></thead>
+<tbody>
+<tr><td>HEG Advanced Materials</td><td>Anode capacity planned</td><td>20,000 → 44,000 MT</td><td>Nov 2026</td><td>Synthetic graphite anode, under construction</td></tr>
+<tr><td>HEG Advanced Materials</td><td>Hydro + wind</td><td>292 MW</td><td>Nov 2026</td><td>Operating</td></tr>
+<tr><td>HEG Ltd</td><td>Electrode capacity</td><td>100,000 → 115,000 t/yr</td><td>Nov 2026</td><td>₹650 cr brownfield, Q1 2028 <span class="tag third">3RD</span></td></tr>
+</tbody></table></div>
+<h3>What the numbers show</h3>
+<ol>
+<li>HEGAM's continuing profit margin (48.6%) is far above every peer, but it includes ₹116.65 cr of other income in a quarter that is seasonally strong for hydro.</li>
+<li>HEGAM and HEG Ltd now have almost the same market cap (₹11,978 cr vs ₹11,858 cr), against a 27.60 : 72.40 cost-of-acquisition split set in September.</li>
+<li>Himadri, the listed company closest to the anode business, is valued at about 2.5× HEGAM.</li>
+</ol>
+</div>
+</section>
+
+<!-- 11 -->
+<section id="s11">
+<div class="section-bar"><span class="n">11</span><h2>From the books</h2></div>
+<div class="body">
+<h3>Balance sheet, consolidated (₹ crore)</h3>
+<div class="scroll"><table>
+<thead><tr><th>Line</th><th class="num">30 Sep 2026 (HEGAM)</th><th class="num">31 Mar 2026 (old HEG, incl. graphite)</th></tr></thead>
+<tbody>
+<tr><td>Total assets</td><td class="num">4,436.04</td><td class="num">6,165.75</td></tr>
+<tr><td>Total equity</td><td class="num">2,509.79</td><td class="num">4,757.92</td></tr>
+<tr><td>— Non-controlling interest</td><td class="num">4.38</td><td class="num">n/c</td></tr>
+<tr><td>Non-current borrowings</td><td class="num">1,035.92</td><td class="num">0</td></tr>
+<tr><td>Current borrowings</td><td class="num">95.10</td><td class="num">793.28</td></tr>
+<tr><td>Cash &amp; equivalents</td><td class="num">244.41</td><td class="num">40.59</td></tr>
+<tr><td>Cash and bank (incl. deposits)</td><td class="num">1,322.84</td><td class="num">n/c</td></tr>
+<tr><td>Net fixed assets</td><td class="num">1,974.4</td><td class="num">n/c</td></tr>
+<tr><td>Receivables · Inventories</td><td class="num">192.5 · 100.5</td><td class="num">n/c</td></tr>
+</tbody></table></div>
+<p class="small">Columns are different companies in substance. The change column is left out on purpose.</p>
+<h3>Cash flow, consolidated (₹ crore)</h3>
+<div class="scroll"><table>
+<thead><tr><th>Line</th><th class="num">H1 FY27 (HEGAM)</th><th class="num">FY26 (old HEG)</th></tr></thead>
+<tbody>
+<tr><td>Operating</td><td class="num">431.84</td><td class="num">213.19</td></tr>
+<tr><td>Investing</td><td class="num down">−872.42</td><td class="num down">−320.24</td></tr>
+<tr><td>Financing</td><td class="num">563.05</td><td class="num">96.88</td></tr>
+<tr><td>Net change</td><td class="num">122.47</td><td class="num down">−10.17</td></tr>
+</tbody></table></div>
+<h3>Equity and dilution</h3>
+<p>32.98 cr shares of ₹2. Proposed ESOP 2026: up to 98,93,970 options, about 3.0% of equity (0.99 cr ÷ 32.98 cr, our arithmetic). Pro-forma promoter holding if all options are granted and exercised: 60.72% × 32.98 ÷ 33.97 = 58.95%, our arithmetic. No warrants or convertibles found.</p>
+<h3>What the filings say the company relies on</h3>
+<ul>
+<li>Funding for ~₹5,500 cr of capex: ~₹2,300 cr in FY27, ₹1,600–1,700 cr in FY28 <span class="tag company">COMPANY</span>.</li>
+<li>The ₹609.50 cr ECMS incentive being released under scheme conditions <span class="tag filing">FILING</span>.</li>
+<li>Moving cash up from subsidiaries; management said this is not yet resolved, and the Statkraft stake was partly bank-funded <span class="tag company">COMPANY</span>.</li>
+<li>Environmental and land permits for the second graphene phase <span class="tag company">COMPANY</span>.</li>
+</ul>
+</div>
+</section>
+
+<!-- 12 -->
+<section id="s12">
+<div class="section-bar"><span class="n">12</span><h2>The auditor's report and the notes</h2></div>
+<div class="body">
+<div class="scroll"><table>
+<thead><tr><th>Matter</th><th>Auditor (SCV &amp; Co. LLP), Q2 FY27 review</th><th>Management reply</th></tr></thead>
+<tbody>
+<tr><td>Conclusion</td><td>Unmodified on standalone and consolidated</td><td>—</td></tr>
+<tr><td>Emphasis: the scheme</td><td>Draws attention to the demerger and amalgamation accounting</td><td>Pooling of interests; graphite shown as discontinued</td></tr>
+<tr><td>Emphasis: NHPL arbitration</td><td>₹25.47 cr upfront premium refund claim (Arunachal); tribunal mandate expired 30 Jul 2026, adjourned sine die</td><td>Treated as recoverable</td></tr>
+<tr><td>Emphasis: CYHPL</td><td>Project surrendered; ₹37.89 cr upfront premium refund expected from HP Directorate of Energy</td><td>Treated as recoverable</td></tr>
+<tr><td>Other matter</td><td>15 subsidiaries reviewed by other auditors</td><td>—</td></tr>
+</tbody></table></div>
+<h3>Points in the notes and filings</h3>
+<div class="scroll"><table>
+<thead><tr><th>#</th><th>What the documents say</th><th>What to check</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>HP land revenue levy from 2 Feb 2026: ₹12.76 cr/yr (company) + ₹28.49 cr/yr (subsidiary); exposure to 30 Sep ₹27.24 cr; no provision; HC bars coercive action</td><td>Court outcome; annual cost if upheld ≈ ₹41.25 cr (our arithmetic)</td></tr>
+<tr><td>2</td><td>Income-tax survey at parent and a subsidiary, Aug 2026; impact "not ascertainable"</td><td>Any demand notice</td></tr>
+<tr><td>3</td><td>Malana flood insurance: ₹22.45 cr in H1 other income; ₹44.90 cr received to date, ad hoc</td><td>Final claim settlement; one-off nature</td></tr>
+<tr><td>4</td><td>Deemed-ISTS transmission arrears back to Aug 2011 in other income, partly one-time</td><td>Recurring vs arrears split</td></tr>
+<tr><td>5</td><td>Wholly-owned HEG Graphene lent ₹40 cr to Chango Yangthang (9%, unsecured, on demand) to repay Chango's debt, 26 Nov 2026</td><td>Debt being moved between group entities</td></tr>
+</tbody></table></div>
+<h3>FY26 annual report (old HEG, before the demerger)</h3>
+<div class="scroll"><table>
+<thead><tr><th>Item</th><th>What the annual report says</th></tr></thead>
+<tbody>
+<tr><td>Auditor</td><td>SCV &amp; Co. LLP; Board's Report says no qualification, reservation or adverse remark</td></tr>
+<tr><td>Dividend</td><td>Final ₹3.40/share (170%) recommended for FY26</td></tr>
+<tr><td>AGM</td><td>29 Jul 2026, by video conference</td></tr>
+<tr><td>Subsidiaries / associate at 31 Mar 2026</td><td>Wholly owned: TACC, HEG Graphite, Bhilwara Infotechnology. Associate: Bhilwara Energy (40.43% per Ind-Ra)</td></tr>
+<tr><td>Related parties</td><td>No material related-party transactions; AOC-2 not applicable</td></tr>
+<tr><td>Electrode capacity</td><td>100,000 tpa at Mandideep, to 115,000 tpa by early 2028; utilisation given as 90% in one place and 91% in another</td></tr>
+<tr><td>KAMs, contingent liabilities</td><td>Not read yet: the report is too large to read in full from here. Open the PDF linked in the library.</td></tr>
+</tbody></table></div>
+<p class="small"><a class="src" href="https://nsearchives.nseindia.com/corporate/HEG_25062026165516_Stxintimation_AnnualReport2026S.pdf" target="_blank" rel="noopener">Annual report FY26 ↗</a> <span class="tag filing">FILING</span> This covers the old HEG, including graphite; most of it now concerns HEG Ltd.</p>
+</div>
+</section>
+
+<!-- 13 -->
+<section id="s13">
+<div class="section-bar"><span class="n">13</span><h2>Capital, debt and ownership</h2></div>
+<div class="body">
+<h3>Shareholding (NSE filings)</h3>
+<div class="scroll"><table>
+<thead><tr><th>Quarter end</th><th class="num">Promoters %</th><th class="num">FPI cat. I %</th><th class="num">Domestic institutions %</th><th class="num">of which MFs %</th><th class="num">Non-promoter %</th><th>Filing</th></tr></thead>
+<tbody>
+<tr><td>30 Sep 2026</td><td class="num">60.72</td><td class="num">n/c</td><td class="num">n/c</td><td class="num">4.74</td><td class="num">39.28</td><td><a class="src" href="https://nsearchives.nseindia.com/corporate/xbrl/SHP_1738553_15102026122031_WEB.xml" target="_blank" rel="noopener">↗</a></td></tr>
+<tr><td>8 Sep 2026 (post-scheme)</td><td class="num">60.72</td><td class="num">n/c</td><td class="num">n/c</td><td class="num">n/c</td><td class="num">39.28</td><td><a class="src" href="https://nsearchives.nseindia.com/corporate/xbrl/SHP_1724946_17092026031225_WEB.xml" target="_blank" rel="noopener">↗</a></td></tr>
+<tr><td>30 Jun 2026</td><td class="num">56.28</td><td class="num">8.05</td><td class="num">9.26</td><td class="num">7.58</td><td class="num">43.72</td><td><a class="src" href="https://nsearchives.nseindia.com/corporate/xbrl/SHP_1688625_06072026094857_WEB.xml" target="_blank" rel="noopener">↗</a></td></tr>
+<tr><td>31 Mar 2026</td><td class="num">56.28</td><td class="num">9.90</td><td class="num">8.62</td><td class="num">6.79</td><td class="num">43.72</td><td><a class="src" href="https://nsearchives.nseindia.com/corporate/xbrl/SHP_1647440_08042026050959_WEB.xml" target="_blank" rel="noopener">↗</a></td></tr>
+<tr><td>31 Dec 2025 (revised)</td><td class="num">56.13</td><td class="num">8.02</td><td class="num">12.14</td><td class="num">9.68</td><td class="num">43.87</td><td><a class="src" href="https://nsearchives.nseindia.com/corporate/xbrl/SHP_1604354_19012026044525_WEB.xml" target="_blank" rel="noopener">↗</a></td></tr>
+<tr><td>30 Sep 2025</td><td class="num">55.78</td><td class="num">7.51</td><td class="num">11.98</td><td class="num">9.33</td><td class="num">44.22</td><td><a class="src" href="https://nsearchives.nseindia.com/corporate/xbrl/SHP_1549170_15102025053237_WEB.xml" target="_blank" rel="noopener">↗</a></td></tr>
+<tr><td>30 Jun 2025</td><td class="num">55.78</td><td class="num">6.94</td><td class="num">11.60</td><td class="num">8.92</td><td class="num">44.22</td><td><a class="src" href="https://nsearchives.nseindia.com/corporate/xbrl/SHP_1489722_21072025080746_WEB.xml" target="_blank" rel="noopener">↗</a></td></tr>
+</tbody></table></div>
+<p class="small">From the NSE shareholding XBRL files <span class="tag filing">FILING</span>. Dec 2025 FPI % = 1,54,80,733 shares ÷ 19.30 cr, our arithmetic. The Sep 2026 file was only partly readable: MFs 4.74% is clear; it also shows a 7.80% alternative-investment-fund line and a 15.20% "foreign" group we could not place, so FPI and total DII are left n/c. An aggregator gives FII ~5% and DII ~13% for Sep 2026 <span class="tag third">THIRD PARTY</span>. On 32.98 cr shares, 4.74% is about 1.56 cr MF shares vs 1.46 cr in June (7.58% of 19.30 cr), so the MF % fell mainly because the share count rose (our arithmetic). Pledge: 0% in every filing listed.</p>
+<h3>Insider trades (Reg 7(2))</h3>
+<div class="scroll"><table>
+<thead><tr><th>Date</th><th>Who</th><th>Trade</th><th class="num">Shares</th><th class="num">Value ₹</th><th class="num">Implied ₹/sh</th><th>Holding after</th></tr></thead>
+<tbody>
+<tr><td>~Nov 2026</td><td>LNJ Leasing &amp; Finance (promoter group)</td><td>Market buy</td><td class="num">3,48,000</td><td class="num">not legible</td><td class="num">—</td><td>not legible</td></tr>
+<tr><td>25 Nov 2026</td><td>Redrose Vaniya LLP (promoter group)</td><td>Market buy</td><td class="num">2,90,860</td><td class="num">not legible</td><td class="num">—</td><td>9,39,40,612 (28.48%, our arithmetic)</td></tr>
+</tbody></table></div>
+<p class="small">Our copy of the filing is a poor scan. Counterpoints: the two buys add up to 0.19% of equity (our arithmetic); promoter buying after a demerger can reflect group restructuring rather than a view on price. <a class="src" href="https://nsearchives.nseindia.com/corporate/HEGAM_25112026183420_STEX_IntimationReg7_2.pdf" target="_blank" rel="noopener">Filing ↗</a></p>
+<h3>Borrowings</h3>
+<p>₹1,131.02 cr consolidated at 30 Sep 2026 (₹1,035.92 cr long-term). Lender-wise split: Not disclosed in the documents we hold. Standalone: no long-term borrowings (₹50 cr at FY26). <span class="tag filing">FILING</span></p>
+<h3>Credit ratings</h3>
+<div class="scroll"><table>
+<thead><tr><th>Agency</th><th>Rating</th><th>Outlook</th><th>Date</th><th>Key point</th></tr></thead>
+<tbody>
+<tr><td>India Ratings</td><td>IND AA- / IND A1+ (₹1,500 cr bank lines, ₹100 cr CP)</td><td>Rating Watch, Developing</td><td>27 May 2026</td><td>Rated pre-demerger HEG on a standalone basis; watch tied to the scheme. Ind-Ra said it would resolve the watch once the split of treasury, assets and liabilities is clear "over the next nine months". FY26 per Ind-Ra: revenue ₹2,569 cr, volume 92,800 t, EBITDA margin 16%, utilisation 90%, FX loss ₹72.3 cr. <a class="src" href="https://www.indiaratings.co.in/pressrelease/83197" target="_blank" rel="noopener">Rationale ↗</a> No post-scheme rating action found as of 11 Dec 2026. <a class="src" href="https://nsearchives.nseindia.com/corporate/HEG_27052026210355_StxintimationCreditRating.pdf" target="_blank" rel="noopener">↗</a></td></tr>
+<tr><td>NSE Sustainability</td><td>ESG 60 "Adequate" (FY25: 63)</td><td>—</td><td>2 Sep 2026</td><td><a class="src" href="https://nsearchives.nseindia.com/corporate/HEG_03092026153248_HEGAM_ESGRating.pdf" target="_blank" rel="noopener">↗</a></td></tr>
+</tbody></table></div>
+</div>
+</section>
+
+<!-- 14 -->
+<section id="s14">
+<div class="section-bar"><span class="n">14</span><h2>Litigation, tax and regulatory</h2></div>
+<div class="body"><div class="scroll"><table>
+<thead><tr><th>Date</th><th>Matter</th><th class="num">₹ cr</th><th>Forum</th><th>Outcome / status</th><th>Source</th></tr></thead>
+<tbody>
+<tr><td>10 Nov 2025 → 15 Oct 2026</td><td>GST show-cause on IGST refunds + penalty, FY 2020-21 (graphite unit)</td><td class="num">not legible‡</td><td>Dy. Commissioner SGST, Mandideep</td><td><span class="badge b">Dropped</span> Sec 74 proceedings dropped; now sits with HEG Ltd</td><td><a class="src" href="https://nsearchives.nseindia.com/corporate/HEGAM_15102026200842_StEX_HEGG_GSTProceeding_15102026.pdf" target="_blank" rel="noopener">Filing ↗</a></td></tr>
+<tr><td>From 2 Feb 2026</td><td>HP land revenue levy on hydro land</td><td class="num">27.24 to date</td><td>HP High Court</td><td>Pending; no coercive action</td><td>Results note</td></tr>
+<tr><td>Aug 2026</td><td>Income-tax survey</td><td class="num">n/a</td><td>Income Tax Dept</td><td>No written outcome</td><td>Results note</td></tr>
+<tr><td>Expired 30 Jul 2026</td><td>NHPL upfront premium refund</td><td class="num">25.47</td><td>Arbitral tribunal</td><td>Adjourned sine die</td><td>Results note</td></tr>
+<tr><td>Ongoing</td><td>CYHPL upfront premium refund</td><td class="num">37.89</td><td>HP Directorate of Energy</td><td>Refund expected</td><td>Results note</td></tr>
+</tbody></table></div>
+<p class="small">‡ Our copy reads ₹1,282.34 cr in one place and ₹7,282.34 cr in another. Check the original before relying on either.</p></div>
+</section>
+
+<!-- 15 -->
+<section id="s15">
+<div class="section-bar"><span class="n">15</span><h2>Scenarios and what they imply</h2></div>
+<div class="body">
+<p>One driver is quantifiable from the filings: the price of saleable hydro power. Illustrative, our arithmetic; not a forecast.</p>
+<div class="scroll"><table>
+<thead><tr><th class="num">Realisation ₹/unit</th><th class="num">Saleable units (bn)</th><th class="num">Implied annual revenue ₹ cr</th><th>Note</th></tr></thead>
+<tbody>
+<tr><td class="num">5.0</td><td class="num">0.80</td><td class="num">400</td><td>Weak merchant prices</td></tr>
+<tr><td class="num">6.0</td><td class="num">0.80</td><td class="num">480</td><td>Low end of "₹6–6.5" cited on call</td></tr>
+<tr><td class="num">6.5</td><td class="num">0.80</td><td class="num">520</td><td>High end of current range</td></tr>
+<tr><td class="num">9.0</td><td class="num">0.80</td><td class="num">720</td><td>All units at the peak price cited</td></tr>
+</tbody></table></div>
+<p class="small">Working: 1 bn normative units × 80% saleable × price. It is unclear whether the 1 bn units are for MPCL + ADHPL at 100% or attributable; H1 FY27 Power revenue was ₹399.38 cr.</p>
+<div class="scroll"><table>
+<thead><tr><th>What it needs</th><th>What could stop it</th></tr></thead>
+<tbody>
+<tr><td>Anode Phase 1 on time and qualified by customers</td><td>Construction delay; MoUs not converting; pricing against Chinese supply</td></tr>
+<tr><td>Funding of ~₹5,500 cr</td><td>Debt cost; equity dilution; cash locked in subsidiaries</td></tr>
+<tr><td>Replus moving from EPC to products at ~10% EBITDA</td><td>Working capital; continued segment losses</td></tr>
+<tr><td>Stable hydro output and prices</td><td>Monsoon; land levy; flood events (Aug 2024 precedent)</td></tr>
+</tbody></table></div>
+</div>
+</section>
+
+<!-- 16 -->
+<section id="s16">
+<div class="section-bar"><span class="n">16</span><h2>What management has said</h2></div>
+<div class="body"><div class="scroll"><table>
+<thead><tr><th>Date</th><th>Where</th><th>What the message says</th><th>What it leaves out</th></tr></thead>
+<tbody>
+<tr><td>5 Nov 2026</td><td>Q2 FY27 call (Riju Jhunjhunwala, Neha Rajvanshi, Ankur Khaitan, O.P. Ajmera)</td><td>Anode 61% built; FY29–30 revenue ₹7,500–8,200 cr; capex ~₹5,500 cr; hydro debt-free; "research to revenue"</td><td>Funding mix; named customers; Replus order book</td></tr>
+<tr><td>5 Nov 2026</td><td>Same call</td><td>300 MW C&amp;I solar (~₹1,200 cr) under discussion, not in capex</td><td>Counterparty; timing</td></tr>
+<tr><td>3 Nov 2026</td><td>Results press release</td><td>Consolidated EBITDA ₹312.78 cr; cash ₹1,322.84 cr</td><td>That EBITDA includes ₹116.65 cr other income</td></tr>
+<tr><td>3 Sep 2026</td><td>Rebranding press release</td><td>New identity as an advanced-materials company</td><td>—</td></tr>
+</tbody></table></div></div>
+</section>
+
+<!-- 17 -->
+<section id="s17">
+<div class="section-bar"><span class="n">17</span><h2>Interviews and media</h2></div>
+<div class="body">
+<h3>Company announcements in the press</h3>
+<ul>
+<li><a href="https://www.freepressjournal.in/business/heg-advanced-materials-reports-20889-crore-profit-in-q2-fy27-board-gives-green-signal-to-2581-crore-expansion-projects-as-company-charts-its-next-growth-phase" target="_blank" rel="noopener">Free Press Journal, 4 Nov 2026: Q2 profit and ₹2,581 cr expansion ↗</a> <span class="tag third">THIRD PARTY</span></li>
+<li><a href="https://www.equitybulls.com/news/378475/heg-advanced-materials-posts-consolidated-ebitda-of-438-crore-profit-of-269-cror" target="_blank" rel="noopener">Equitybulls, 4 Nov 2026: H1 EBITDA ₹438 cr ↗</a> <span class="tag third">THIRD PARTY</span></li>
+<li><a href="https://businessupturn.com/business/heg-debuts-on-bse-and-nse-as-it-advances-rs650-crore-expansion/" target="_blank" rel="noopener">Business Upturn: HEG Ltd lists 27 Nov 2026 ↗</a> <span class="tag third">THIRD PARTY</span></li>
+</ul>
+<h3>Other coverage (lower reliability)</h3>
+<ul>
+<li><a href="https://www.sahi.com/news/heg-advanced-materials-q2-consolidated-net-profit-rises-to-300-crore-on-430-crore-revenue" target="_blank" rel="noopener">Sahi: headline "₹300 cr profit" ↗</a> <span class="tag unverified">MIXES BASES</span> The ₹300 cr includes discontinued graphite; continuing PAT is ₹208.89 cr.</li>
+</ul>
+<p class="small">Video interviews: none collected in this version. Call recording link filed 5 Nov 2026 <a class="src" href="https://nsearchives.nseindia.com/corporate/HEGAM_05112026185600_STEX_Concall05112026.pdf" target="_blank" rel="noopener">↗</a>.</p>
+</div>
+</section>
+
+<!-- 18 -->
+<section id="s18">
+<div class="section-bar"><span class="n">18</span><h2>Board and management</h2></div>
+<div class="body">
+<div class="scroll"><table>
+<thead><tr><th>Name</th><th>Role</th><th>Since</th><th>Postal ballot vote for</th></tr></thead>
+<tbody>
+<tr><td>Riju Jhunjhunwala</td><td>Chairman, MD &amp; CEO (to 31 Aug 2031)</td><td>1 Sep 2026</td><td class="num">98.926%</td></tr>
+<tr><td>Ravi Jhunjhunwala</td><td>Non-executive director (was Chairman/MD); MD of HEG Ltd and Malana Power</td><td>—</td><td class="num">—</td></tr>
+<tr><td>Om Prakash Ajmera</td><td>Non-executive, non-independent; Jt MD &amp; CEO of MPCL/ADHPL</td><td>1 Sep 2026</td><td class="num">97.862%</td></tr>
+<tr><td>Yash Kela</td><td>Non-executive, non-independent</td><td>1 Sep 2026</td><td class="num">99.971%</td></tr>
+<tr><td>Manish Sharma · Ameya Suresh Prabhu · Pushp Jain · Sanjeev Mehra · Rajiv Dewan</td><td>Independent directors, 5 years</td><td>1 Sep 2026</td><td class="num">99.89–99.999%</td></tr>
+</tbody></table></div>
+<h3>KMP and changes, last 18 months</h3>
+<ul>
+<li>CFO: Neha Rajvanshi (from 1 Sep 2026; replaced Ravi Kant Tripathi, moved to HEG Ltd).</li>
+<li>Company Secretary: Ravi Gupta (from 1 Sep 2026; replaced Vivek Chaudhary, moved to HEG Ltd). One filing describes him as "Company Secretary &amp; CFO".</li>
+<li>Resigned at the effective date: independent directors Jayant Davar, P.S. Dasgupta, N.G. Khaitan, Sandip Somany; non-executives Kamal Gupta, Shekhar Agarwal. Manish Gulati moved to HEG Ltd.</li>
+<li>SMP cessation: Salil Bawa, 14 Sep 2026 <a class="src" href="https://nsearchives.nseindia.com/corporate/HEGAM_14092026180948_StEX_SMP_Cessation_SalilBawa.pdf" target="_blank" rel="noopener">↗</a></li>
+<li>TACC: Ankur Khaitan, MD &amp; CEO.</li>
+</ul>
+<p class="small">Counterparties: statutory auditor SCV &amp; Co. LLP · RTA MCS Share Transfer Agent · scrutiniser GSK &amp; Associates · e-voting NSDL · bankers SBI, ICICI, HDFC, Axis, IDBI (per Ind-Ra, pre-demerger).</p>
+</div>
+</section>
+
+<!-- 19 -->
+<section id="s19">
+<div class="section-bar"><span class="n">19</span><h2>Timeline</h2></div>
+<div class="body"><ul class="tl">
+<li><span class="d">7 Dec 2026</span><span>Re-lodgement of physical transfer requests update <a class="src" href="https://nsearchives.nseindia.com/corporate/HEGAM_07122026192713_STEX_relodgement07122026.pdf" target="_blank" rel="noopener">↗</a></span></li>
+<li><span class="d">1 Dec 2026</span><span>Replus–EKA Mobility MoU, up to 3 GWh <a class="src" href="https://nsearchives.nseindia.com/corporate/HEGAM_01122026111755_STEX_IKAMobilityPressRelease.pdf" target="_blank" rel="noopener">↗</a>; postal ballot e-voting opens</span></li>
+<li><span class="d">30 Nov 2026</span><span>First postal ballot result: all 8 resolutions passed <a class="src" href="https://nsearchives.nseindia.com/corporate/HEGAM_30112026200859_1StEX_Voting_results_30112026.pdf" target="_blank" rel="noopener">↗</a></span></li>
+<li><span class="d">27 Nov 2026</span><span>HEG Ltd (graphite) lists on NSE/BSE</span></li>
+<li><span class="d">26 Nov 2026</span><span>₹40 cr intra-group loan to Chango Yangthang <a class="src" href="https://nsearchives.nseindia.com/corporate/HEGAM_26112026191913_StEX_Loan_HEG_Graphene_to_Chango.pdf" target="_blank" rel="noopener">↗</a></span></li>
+<li><span class="d">25 Nov 2026</span><span>Promoter-group market purchases disclosed <a class="src" href="https://nsearchives.nseindia.com/corporate/HEGAM_25112026183420_STEX_IntimationReg7_2.pdf" target="_blank" rel="noopener">↗</a></span></li>
+<li><span class="d">16 Nov 2026</span><span>TACC MoU with global auto OEM</span></li>
+<li><span class="d">12 Nov 2026</span><span>TACC MoU with global cell maker; call transcript filed</span></li>
+<li><span class="d">6 Nov 2026</span><span>₹609.50 cr ECMS incentive approval</span></li>
+<li><span class="d">3 Nov 2026</span><span>Q2 FY27 results; ₹2,581 cr new projects; ESOP; postal ballot notice <a class="src" href="https://nsearchives.nseindia.com/corporate/HEGAM_03112026233818_STEX.pdf" target="_blank" rel="noopener">↗</a></span></li>
+<li><span class="d">23 Oct 2026</span><span>52-week low ₹191.71 (NSE)</span></li>
+<li><span class="d">15 Oct 2026</span><span>GST proceedings (FY21) dropped</span></li>
+<li><span class="d">12 Oct 2026</span><span>HEG Graphite renamed HEG Limited</span></li>
+<li><span class="d">1 Oct 2026</span><span>Indus Towers order ₹127.35 cr</span></li>
+<li><span class="d">18 Sep 2026</span><span>Indus Towers order ₹217.56 cr</span></li>
+<li><span class="d">16 Sep 2026</span><span>NSE symbol HEG → HEGAM</span></li>
+<li><span class="d">7 Sep 2026</span><span>Record date for demerger</span></li>
+<li><span class="d">2 Sep 2026</span><span>Renamed HEG Advanced Materials</span></li>
+<li><span class="d">1 Sep 2026</span><span>Scheme effective; 52-week high ₹753.90 (pre-demerger)</span></li>
+<li><span class="d">13 Aug 2026</span><span>NCLT Indore sanctions scheme</span></li>
+<li><span class="d">29 Jul 2026</span><span>AGM (FY26 dividend ₹3.40 recommended)</span></li>
+<li><span class="d">22 Jul 2026</span><span>Q1 FY27 results (old HEG)</span></li>
+<li><span class="d">25 Jun 2026</span><span>FY26 annual report filed</span></li>
+<li><span class="d">27 May 2026</span><span>Ind-Ra AA- on Rating Watch Developing</span></li>
+<li><span class="d">29 Apr 2026</span><span>FY26 results; Q4 loss of ₹113.77 cr <a class="src" href="https://nsearchives.nseindia.com/corporate/ixbrl/INTEGRATED_FILING_INDAS_154438_29042026212706_iXBRL_WEB.html" target="_blank" rel="noopener">↗</a></span></li>
+<li><span class="d">17 Nov 2025</span><span>49% of Malana Power bought from Statkraft</span></li>
+<li><span class="d">10 Nov 2025</span><span>GST show-cause notice received</span></li>
+</ul></div>
+</section>
+
+<!-- 20 -->
+<section id="s20" class="dossier">
+<div class="section-bar"><span class="n">20</span><h2>Dossier</h2></div>
+<div class="body"><dl>
+<dt>The business</dt><dd>A holding company for 292 MW of hydro and wind, a battery-pack and BESS maker (Replus, 74%), and an anode/graphene developer (TACC, 100%) with no revenue yet. It no longer makes graphite electrodes.</dd>
+<dt>What you'd have to believe</dt><dd>That hydro cash flow plus debt can carry ~₹5,500 cr of capex to 2029, that the anode plant is built and qualified on schedule, and that non-binding MoUs turn into contracts.</dd>
+<dt>The case for</dt><dd>R1 Q2 continuing PAT ₹208.89 cr. R2 Debt-free hydro, ~₹300 cr+ cash flow (claim). R3 ₹609.50 cr ECMS approval. R4 Two anode MoUs, up to 40,000 t. R5 ₹344.91 cr Indus orders. R6 Net cash ₹191.82 cr at 30 Sep.</dd>
+<dt>The case against</dt><dd>W1 42% of Q2 PBT is other income, partly one-time. W2 Capex 2.2× net worth, funding not stated. W3 BESS segment loss. W4 No binding anode contract. W5 Land-levy and tax exposures. W6 Only one post-scheme quarter to judge.</dd>
+<dt>Key numbers</dt><dd>CMP ₹363.10 · M-cap ₹11,978 cr · Q2 cont. revenue ₹429.94 cr · H1 cont. PAT ₹269.07 cr · promoter 60.72% · 32.98 cr shares.</dd>
+<dt>Watching</dt><dd>Q3 FY27 results (seasonally weak hydro quarter); 30 Dec postal ballot; anode Phase 1 progress; any post-demerger credit rating.</dd>
+<dt>Outlook ranges (assumptions, not forecasts)</dt><dd><b>Low:</b> hydro at ₹5/unit (₹400 cr revenue), anode delayed past FY28, Replus at break-even. <b>Base:</b> hydro at ₹6–6.5 (₹480–520 cr), anode Phase 1 from mid-2027 at 35% first-year use. <b>High:</b> management's own FY29–30 range of ₹7,500–8,200 cr revenue at 25–28% EBITDA. Each is a set of assumptions, not a prediction.</dd>
+</dl></div>
+</section>
+
+<!-- 21 -->
+<section id="s21">
+<div class="section-bar"><span class="n">21</span><h2>Document library</h2></div>
+<div class="body">
+<details open><summary>▾ Quarterly results (7)</summary><div class="tree">Results/
+├─ <a href="https://nsearchives.nseindia.com/corporate/HEGAM_03112026231804_STEX.pdf" target="_blank" rel="noopener">Q2 FY27 results PDF</a> · 3 Nov 2026 · 5.66 MB
+├─ <a href="https://nsearchives.nseindia.com/corporate/ixbrl/INTEGRATED_FILING_INDAS_209599_04112026181931_iXBRL_WEB.html" target="_blank" rel="noopener">Q2 FY27 integrated filing (XBRL)</a> · 4 Nov 2026
+├─ <a href="https://nsearchives.nseindia.com/corporate/ixbrl/INTEGRATED_FILING_INDAS_177013_22072026182949_iXBRL_WEB.html" target="_blank" rel="noopener">Q1 FY27 consolidated (XBRL)</a> · 22 Jul 2026
+├─ <a href="https://nsearchives.nseindia.com/corporate/ixbrl/INTEGRATED_FILING_INDAS_154438_29042026212706_iXBRL_WEB.html" target="_blank" rel="noopener">Q4 FY26 / FY26 consolidated (XBRL)</a> · 29 Apr 2026
+├─ <a href="https://nsearchives.nseindia.com/corporate/ixbrl/INTEGRATED_FILING_INDAS_141791_10022026212216_iXBRL_WEB.html" target="_blank" rel="noopener">Q3 FY26 consolidated (XBRL)</a> · 10 Feb 2026
+├─ <a href="https://nsearchives.nseindia.com/corporate/ixbrl/INTEGRATED_FILING_INDAS_125765_10112025211547_iXBRL_WEB.html" target="_blank" rel="noopener">Q2 FY26 consolidated (XBRL)</a> · 10 Nov 2025
+└─ <a href="https://nsearchives.nseindia.com/corporate/ixbrl/INTEGRATED_FILING_INDAS_107503_30072025193852_iXBRL_WEB.html" target="_blank" rel="noopener">Q1 FY26 consolidated (XBRL)</a> · 30 Jul 2025</div></details>
+<details><summary>▾ Annual reports (1)</summary><div class="tree">Annual reports/
+└─ <a href="https://nsearchives.nseindia.com/corporate/HEG_25062026165516_Stxintimation_AnnualReport2026S.pdf" target="_blank" rel="noopener">FY 2025-26 (old HEG)</a> · 25 Jun 2026
+   FY 2024-25: not linked yet</div></details>
+<details><summary>▾ Presentations &amp; calls (3)</summary><div class="tree">Calls/
+├─ <a href="https://nsearchives.nseindia.com/corporate/HEGAM_04112026210939_STEX_InvestorPresentation.pdf" target="_blank" rel="noopener">Investor presentation Q2 FY27</a> · 4 Nov 2026 · 8.67 MB
+├─ <a href="https://nsearchives.nseindia.com/corporate/HEGAM_05112026185600_STEX_Concall05112026.pdf" target="_blank" rel="noopener">Call recording link</a> · 5 Nov 2026
+└─ <a href="https://nsearchives.nseindia.com/corporate/HEGAM_12112026193200_STEX_Transcript.pdf" target="_blank" rel="noopener">Transcript</a> · 12 Nov 2026 · 609 KB</div></details>
+<details><summary>▾ Latest 14 exchange filings (14)</summary><div class="tree">Filings/ (NSE)
+├─ Update · <a href="https://nsearchives.nseindia.com/corporate/HEGAM_07122026192713_STEX_relodgement07122026.pdf" target="_blank" rel="noopener">Re-lodgement window</a> · 7 Dec 2026
+├─ Newspaper · <a href="https://nsearchives.nseindia.com/corporate/HEGAM_01122026163009_STEX_NewspaperPublication01122026.pdf" target="_blank" rel="noopener">Publication</a> · 1 Dec 2026
+├─ Press release · <a href="https://nsearchives.nseindia.com/corporate/HEGAM_01122026111755_STEX_IKAMobilityPressRelease.pdf" target="_blank" rel="noopener">EKA Mobility MoU</a> · 1 Dec 2026
+├─ Meeting · <a href="https://nsearchives.nseindia.com/corporate/HEGAM_30112026201755_3STEX_PostalBallotNotice03112026.pdf" target="_blank" rel="noopener">Postal ballot notice (3 Nov)</a> · 30 Nov 2026
+├─ Meeting · <a href="https://nsearchives.nseindia.com/corporate/HEGAM_30112026200859_1StEX_Voting_results_30112026.pdf" target="_blank" rel="noopener">Voting results</a> · 30 Nov 2026
+├─ Analyst meet · <a href="https://nsearchives.nseindia.com/corporate/HEGAM_28112026231553_StEX_TACC_plantVisit_investors.pdf" target="_blank" rel="noopener">TACC plant visit</a> · 28 Nov 2026
+├─ Update · <a href="https://nsearchives.nseindia.com/corporate/HEGAM_26112026191913_StEX_Loan_HEG_Graphene_to_Chango.pdf" target="_blank" rel="noopener">Loan to Chango</a> · 26 Nov 2026
+├─ Insider · <a href="https://nsearchives.nseindia.com/corporate/HEGAM_25112026183420_STEX_IntimationReg7_2.pdf" target="_blank" rel="noopener">Reg 7(2)</a> · 25 Nov 2026
+├─ Newspaper · <a href="https://nsearchives.nseindia.com/corporate/HEGAM_17112026120704_SE_intimation_Newspaperadvt_17112026_signed.pdf" target="_blank" rel="noopener">Publication</a> · 17 Nov 2026
+├─ Press release · <a href="https://nsearchives.nseindia.com/corporate/HEGAM_16112026085813_StEX_TACC_PressRelease16112026.pdf" target="_blank" rel="noopener">TACC OEM MoU</a> · 16 Nov 2026
+├─ Update · <a href="https://nsearchives.nseindia.com/corporate/HEGAM_13112026163535_STEX_relodgement13112026.pdf" target="_blank" rel="noopener">Re-lodgement</a> · 13 Nov 2026
+├─ Analyst meet · <a href="https://nsearchives.nseindia.com/corporate/HEGAM_12112026205634_Stock_Exchange_intimation_InvestorCall.pdf" target="_blank" rel="noopener">Schedule</a> · 12 Nov 2026
+├─ Analyst meet · <a href="https://nsearchives.nseindia.com/corporate/HEGAM_12112026193200_STEX_Transcript.pdf" target="_blank" rel="noopener">Transcript</a> · 12 Nov 2026
+└─ Press release · <a href="https://nsearchives.nseindia.com/corporate/HEGAM_12112026085829_StEX_Cell_Customer_MediaRelease.pdf" target="_blank" rel="noopener">TACC cell-maker MoU</a> · 12 Nov 2026</div></details>
+<p class="small">All filings: <a href="https://www.nseindia.com/get-quotes/equity?symbol=HEGAM" target="_blank" rel="noopener">NSE HEGAM ↗</a> · <a href="https://www.bseindia.com/stock-share-price/x/x/509631/" target="_blank" rel="noopener">BSE 509631 ↗</a>. Linked out, not re-hosted.</p>
+</div>
+</section>
+
+<footer>For information only. Not investment advice and not an offer to buy or sell any security. Figures are taken from exchange filings and processed by us; check the linked source documents before relying on them. Filings to 11 Dec 2026; prices as of 11 Dec 2026, 15:15 IST. THE DATA ROOM · PRIVATE</footer>
+</div>
+
+<script>
+{
+const root=document.documentElement, tg=document.getElementById('tg');
+const set=t=>{root.setAttribute('data-theme',t);tg.textContent=t==='dark'?'LIGHT':'DARK';};
+let saved=null; try{saved=localStorage.getItem('dr-theme')}catch(e){}
+set(saved==='dark'?'dark':'light');
+tg.addEventListener('click',()=>{const t=root.getAttribute('data-theme')==='dark'?'light':'dark';set(t);try{localStorage.setItem('dr-theme',t)}catch(e){}});
+const draw=(id,rows)=>{const max=Math.max(...rows.map(r=>Math.abs(r[1])));const hasNeg=rows.some(r=>r[1]<0);const neg=hasNeg?Math.max(...rows.filter(r=>r[1]<0).map(r=>-r[1])):0;const tot=max+(hasNeg?neg:0);const z=hasNeg?neg/tot*100:0;
+document.getElementById(id).innerHTML=rows.map(([l,v])=>{const w=Math.abs(v)/tot*100;const left=v<0?z-w:z;return `<div class="bar"><span>${l}</span><span class="tr"><i class="${v<0?'neg':''}" style="left:${left}%;width:${w}%"></i></span><span class="v ${v<0?'down':''}">${v.toLocaleString('en-IN')}</span></div>`}).join('');};
+draw('cRev',[['Q1 FY26',616.93],['Q2 FY26',699.22],['Q3 FY26',656.33],['Q4 FY26',603.21],['Q1 FY27',680.79],['Q2 FY27*',429.94]]);
+draw('cPat',[['Q1 FY26',104.83],['Q2 FY26',143.33],['Q3 FY26',206.97],['Q4 FY26',-113.77],['Q1 FY27',122.34],['Q2 FY27',306.07]]);
+}
+</script>
+</body>
+</html>
